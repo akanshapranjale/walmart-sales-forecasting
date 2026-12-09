@@ -49,7 +49,7 @@ if st.button("🔮 Predict Next Week Sales"):
     
     pred = model.predict(input_data)[0]
     st.success(f"### Predicted Next Week Sales: ${pred:,.0f}")
-    st.balloons()
+    
 
 # Dashboard - Store graph
 st.subheader(f"Store {store} - Sales Trend")
