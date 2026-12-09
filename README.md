@@ -27,3 +27,6 @@ streamlit run app.py
 
 ## Live Link
 https://walmart-sales-forecasting-aqdptl9aeejdnxksblbguz.streamlit.app/
+
+## Screenshots
+<img width="1913" height="940" alt="result" src="https://github.com/user-attachments/assets/5c64d20e-2474-4bd8-88f8-dcc275c0fd3b" />
