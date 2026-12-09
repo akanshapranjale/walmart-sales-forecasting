@@ -53,11 +53,11 @@ if st.button("🔮 Predict Next Week Sales"):
 
 # Dashboard - Store graph
 st.subheader(f"Store {store} - Sales Trend")
-fig, ax = plt.subplots(figsize=(10,4))
+fig, ax = plt.subplots(figsize=(6,3))
 ax.plot(store_data['Date'], store_data['Weekly_Sales'])
 ax.set_title(f"Store {store} Weekly Sales (2010-2012)")
 ax.set_ylabel("Sales")
-st.pyplot(fig)
+st.pyplot(fig, use_container_width=False)
 
 st.subheader("Model Performance")
 st.table(pd.DataFrame({
