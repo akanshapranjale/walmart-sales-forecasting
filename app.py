@@ -52,16 +52,21 @@ if st.button("🔮 Predict Next Week Sales"):
     
 
 # Dashboard - Store graph
+# Dashboard - Store graph - Center me + Saaf X-axis
 st.subheader(f"Store {store} - Sales Trend")
-fig, ax = plt.subplots(figsize=(6,3))
-ax.plot(store_data['Date'], store_data['Weekly_Sales'])
-ax.set_title(f"Store {store} Weekly Sales (2010-2012)")
-ax.set_ylabel("Sales")
-st.pyplot(fig, use_container_width=False)
 
-st.subheader("Model Performance")
-st.table(pd.DataFrame({
-    'Model': ['Baseline', 'Linear Regression', 'Random Forest', 'XGBoost'],
-    'MAPE %': [5.81, 10.11, 5.94, 4.81],
-    'R2': [0.970, 0.941, 0.979, 0.984]
-}))
+import matplotlib.dates as mdates
+
+# Center karne ke liye 3 column banaye, graph beech wale me
+col1, col2, col3 = st.columns([1, 3, 1])
+with col2:
+    fig, ax = plt.subplots(figsize=(8, 3.5))
+    ax.plot(store_data['Date'], store_data['Weekly_Sales'])
+    ax.set_title(f"Store {store} Weekly Sales (2010-2012)")
+    ax.set_ylabel("Sales")
+    # X-axis - sirf har 6 mahine me ek date dikhegi, isliye chipkegi nahi
+    ax.xaxis.set_major_locator(mdates.MonthLocator(interval=6))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y-%m'))
+    plt.xticks(rotation=30)
+    plt.tight_layout()
+    st.pyplot(fig)
