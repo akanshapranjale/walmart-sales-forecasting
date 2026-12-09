@@ -24,3 +24,6 @@ Target: Weekly_Sales
 ## How to Run
 pip install -r requirements.txt
 streamlit run app.py
+
+## Live Link
+https://walmart-sales-forecasting-aqdptl9aeejdnxksblbguz.streamlit.app/
