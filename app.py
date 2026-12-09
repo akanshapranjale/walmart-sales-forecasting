@@ -69,4 +69,11 @@ with col2:
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y-%m'))
     plt.xticks(rotation=30)
     plt.tight_layout()
-    st.pyplot(fig)
+    st.pyplot(fig) 
+    
+st.subheader("Model Performance")
+st.table(pd.DataFrame({
+    'Model': ['Baseline', 'Linear Regression', 'Random Forest', 'XGBoost'],
+    'MAPE %': [5.81, 10.11, 5.94, 4.81],
+    'R2': [0.970, 0.941, 0.979, 0.984]
+}))
