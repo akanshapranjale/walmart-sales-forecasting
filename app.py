@@ -35,7 +35,7 @@ st.write(f"Last Date: {last['Date'].date()} | Last Sale: ${lag1:,.0f} | 4-Week A
 
 # Predict button
 if st.button("🔮 Predict Next Week Sales"):
-    # Input banayo - Year, Month, Week current se
+    # Create Input - Year, Month, Week current se
     import datetime
     today = pd.Timestamp.now()
     input_data = pd.DataFrame([{
@@ -57,14 +57,14 @@ st.subheader(f"Store {store} - Sales Trend")
 
 import matplotlib.dates as mdates
 
-# Center karne ke liye 3 column banaye, graph beech wale me
+
 col1, col2, col3 = st.columns([1, 3, 1])
 with col2:
     fig, ax = plt.subplots(figsize=(8, 3.5))
     ax.plot(store_data['Date'], store_data['Weekly_Sales'])
     ax.set_title(f"Store {store} Weekly Sales (2010-2012)")
     ax.set_ylabel("Sales")
-    # X-axis - sirf har 6 mahine me ek date dikhegi, isliye chipkegi nahi
+   
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=6))
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y-%m'))
     plt.xticks(rotation=30)
