@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -20,12 +21,6 @@ df = load_data()
 st.set_page_config(page_title="Walmart Sales Forecasting", layout="wide")
 st.title("🛒 Walmart Retail Sales & Demand Forecasting")
 st.write("Predict Future Weekly Sales From Historical data - XGBoost Model (MAPE: 5.14%)")
-
-# Model load
-model = joblib.load("xgb_model.pkl")
-features = joblib.load("features.pkl")
-df = pd.read_csv("data/Walmart.csv")
-df['Date'] = pd.to_datetime(df['Date'], dayfirst=True)
 
 # Sidebar
 st.sidebar.header("Store Select Karo")
