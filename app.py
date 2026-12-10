@@ -3,9 +3,23 @@ import pandas as pd
 import joblib
 import matplotlib.pyplot as plt
 
+@st.cache_resource
+def load_model():
+    return joblib.load("xgb_model.pkl")
+
+@st.cache_data
+def load_data():
+    df = pd.read_csv("data/Walmart.csv")
+    df['Date'] = pd.to_datetime(df['Date'], dayfirst=True)
+    return df
+
+model = load_model()
+features = joblib.load("features.pkl")
+df = load_data()
+
 st.set_page_config(page_title="Walmart Sales Forecasting", layout="wide")
 st.title("🛒 Walmart Retail Sales & Demand Forecasting")
-st.write("Predict Future Weekly Sales From Historical data - XGBoost Model (MAPE: 4.81%)")
+st.write("Predict Future Weekly Sales From Historical data - XGBoost Model (MAPE: 5.14%)")
 
 # Model load
 model = joblib.load("xgb_model.pkl")
@@ -35,7 +49,7 @@ st.write(f"Last Date: {last['Date'].date()} | Last Sale: ${lag1:,.0f} | 4-Week A
 
 # Predict button
 if st.button("🔮 Predict Next Week Sales"):
-    # Create Input - Year, Month, Week current se
+    # Input banayo - Year, Month, Week current se
     import datetime
     today = pd.Timestamp.now()
     input_data = pd.DataFrame([{
@@ -57,14 +71,14 @@ st.subheader(f"Store {store} - Sales Trend")
 
 import matplotlib.dates as mdates
 
-
+# Center karne ke liye 3 column banaye, graph beech wale me
 col1, col2, col3 = st.columns([1, 3, 1])
 with col2:
     fig, ax = plt.subplots(figsize=(8, 3.5))
     ax.plot(store_data['Date'], store_data['Weekly_Sales'])
     ax.set_title(f"Store {store} Weekly Sales (2010-2012)")
     ax.set_ylabel("Sales")
-   
+    # X-axis - sirf har 6 mahine me ek date dikhegi, isliye chipkegi nahi
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=6))
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y-%m'))
     plt.xticks(rotation=30)
@@ -74,6 +88,6 @@ with col2:
 st.subheader("Model Performance")
 st.table(pd.DataFrame({
     'Model': ['Baseline', 'Linear Regression', 'Random Forest', 'XGBoost'],
-    'MAPE %': [5.81, 10.11, 5.94, 4.81],
+    'MAPE %': [5.81, 9.85, 5.92, 5.14],
     'R2': [0.970, 0.941, 0.979, 0.984]
 }))
